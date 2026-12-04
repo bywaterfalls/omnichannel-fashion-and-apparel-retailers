@@ -38,13 +38,20 @@ A multi-region omnichannel fashion and apparel retailer (`7` countries, `4` curr
 ### End-to-End Solution Architecture
 ![Enterprise Retail Data Audit & Power BI Architecture](docs/images/architecture_diagram.png)
 
-### Power BI Desktop Z-Pattern Executive Dashboard (`.pbip` / `PBIR 4.0`)
-![Power BI Desktop Executive Dashboard Screenshot](docs/images/powerbi_executive_dashboard.png)
+### Power BI Python Visual — 80/20 Sub-Category Below-Cost Bleed (`pbi_python_visual.py`)
+![Power BI Python Pareto Visual](docs/images/pbi_pareto_visual.png)
 
-### Interactive Containerized Web Dashboard (`Plotly` Fallback / Cloud Preview)
-![Dockerized Z-Pattern Web Dashboard Screenshot](docs/images/docker_dashboard_preview.png)
+### Phase 1 Executive Data Audit Visuals
+* **Margin Compression & 80/20 Below-Cost Bleed**
+![Margin Compression & 80/20 Below-Cost Financial Bleed](docs/images/01_margin_compression_pareto.png)
 
-> **Design System:** Strict 3-color Z-Pattern layout (`#1F4E78` Executive Blue for positive performance, `#C0392B` Alert Red for financial bleed & 80/20 Pareto drivers, `#7F8C8D` Neutral Grey for baseline/markdown context) documented in [`dashboard_blueprint.md`](dashboard_blueprint.md) and [`pbi_python_visual.py`](pbi_python_visual.py).
+* **Temporal Financial Bleed & Compounding Promotional Risk (2023–2025)**
+![Temporal Financial Bleed Timeline](docs/images/02_temporal_financial_bleed.png)
+
+* **Store Staffing Bottleneck & Pre-ML Feature Leakage Audit**
+![Store Operational Bottlenecks & Data Leakage Matrix](docs/images/03_logistics_and_leakage_audit.png)
+
+> **Design System:** Strict 3-color Z-Pattern layout (`#1F4E78` Executive Blue for positive performance, `#C0392B` Alert Red for financial bleed & 80/20 Pareto drivers, `#7F8C8D` Neutral Grey for baseline/markdown context) documented in [`dashboard_blueprint.md`](dashboard_blueprint.md) and [`pbi_python_visual.py`](pbi_python_visual.py). *(To embed a live Windows Power BI Desktop canvas capture, save a screenshot as `docs/images/powerbi_executive_dashboard.png` and link it above.)*
 
 ---
 
