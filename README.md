@@ -89,4 +89,4 @@ python docker_dashboard_server.py
 
 ## Work With Us
 
-Our firm specializes in solving data bottlenecks and scaling BI infrastructure. To explore how we can implement this architecture for your organization, reach out at [Insert Company Email/Website].
+Our firm specializes in solving data bottlenecks and scaling BI infrastructure. To explore how we can implement this architecture for your organization, reach out at bywaterfalls.official@gmail.com
