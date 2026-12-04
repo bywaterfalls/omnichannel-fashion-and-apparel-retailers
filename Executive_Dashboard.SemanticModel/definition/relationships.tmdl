@@ -1,0 +1,24 @@
+relationship 31358035-70c4-50e8-8906-8551d3d44f84
+	fromColumn: fact_store_category_monthly.date_key
+	toColumn: dim_date.date_key
+	crossFilteringBehavior: oneDirection
+
+relationship 9b97b37c-cfd2-5c7d-b033-0603f0e3a2be
+	fromColumn: fact_store_category_monthly.store_key
+	toColumn: dim_store.store_key
+	crossFilteringBehavior: oneDirection
+
+relationship 7d336303-2c66-58bf-a4ee-6e4685a28b44
+	fromColumn: fact_store_category_monthly.category_key
+	toColumn: dim_product_category.category_key
+	crossFilteringBehavior: oneDirection
+
+relationship e23027fe-2cce-5e63-a642-a9e8c9d817c8
+	fromColumn: fact_store_category_monthly.fulfillment_key
+	toColumn: dim_fulfillment.fulfillment_key
+	crossFilteringBehavior: oneDirection
+
+relationship a42db450-557a-5a1e-8604-919f7881534f
+	fromColumn: fact_store_category_monthly.tx_type_key
+	toColumn: dim_transaction_type.tx_type_key
+	crossFilteringBehavior: oneDirection

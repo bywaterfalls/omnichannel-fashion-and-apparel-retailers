@@ -1,0 +1,4 @@
+expression DataFolderPath = "C:\Users\madha\OneDrive\Desktop\omnichannel fashion and apparel retailers\powerbi_project\star_schema" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1f1c5d19-2cca-5b90-8a72-eafa796988a2
+
+	annotation PBI_ResultType = Text

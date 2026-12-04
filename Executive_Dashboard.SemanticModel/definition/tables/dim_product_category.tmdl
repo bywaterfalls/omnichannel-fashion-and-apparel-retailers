@@ -1,0 +1,48 @@
+table dim_product_category
+	lineageTag: 69b3d767-450c-5ff5-8e57-a9722ce54012
+
+	column category_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 210596d5-088e-523a-ba35-8a11fc5c83b0
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 43c653c2-4294-57b2-9d4c-5bdb6bb9e4e2
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: 010c8bd6-06d1-5140-8024-128326d7b22a
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_label
+		dataType: string
+		lineageTag: 2f15d099-8516-5fa0-80f2-c4d95798e3cf
+		summarizeBy: none
+		sourceColumn: category_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product_category = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_product_category.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"category_key", Int64.Type}, {"category", type text}, {"sub_category", type text}, {"category_label", type text}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

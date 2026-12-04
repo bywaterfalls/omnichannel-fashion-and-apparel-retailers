@@ -1,0 +1,27 @@
+category_key,category,sub_category,category_label
+1,Children,Accessories,Children | Accessories
+2,Children,Baby (0-12 months),Children | Baby (0-12 months)
+3,Children,Coats,Children | Coats
+4,Children,"Girl and Boy (1-5 years, 6-14 years)","Children | Girl and Boy (1-5 years, 6-14 years)"
+5,Children,Pajamas,Children | Pajamas
+6,Children,Sweaters,Children | Sweaters
+7,Feminine,Accessories,Feminine | Accessories
+8,Feminine,Coats and Blazers,Feminine | Coats and Blazers
+9,Feminine,Dresses and Jumpsuits,Feminine | Dresses and Jumpsuits
+10,Feminine,Lingerie and Pajamas,Feminine | Lingerie and Pajamas
+11,Feminine,Pants and Jeans,Feminine | Pants and Jeans
+12,Feminine,Shirts and Blouses,Feminine | Shirts and Blouses
+13,Feminine,Skirts and Shorts,Feminine | Skirts and Shorts
+14,Feminine,Sportswear,Feminine | Sportswear
+15,Feminine,Suits and Sets,Feminine | Suits and Sets
+16,Feminine,Sweaters and Knitwear,Feminine | Sweaters and Knitwear
+17,Feminine,T-shirts and Tops,Feminine | T-shirts and Tops
+18,Masculine,Accessories,Masculine | Accessories
+19,Masculine,Coats and Blazers,Masculine | Coats and Blazers
+20,Masculine,Pants and Jeans,Masculine | Pants and Jeans
+21,Masculine,Shirts,Masculine | Shirts
+22,Masculine,Sportswear,Masculine | Sportswear
+23,Masculine,Suits and Blazers,Masculine | Suits and Blazers
+24,Masculine,Sweaters and Sweatshirts,Masculine | Sweaters and Sweatshirts
+25,Masculine,T-shirts and Polos,Masculine | T-shirts and Polos
+26,Masculine,Underwear and Pajamas,Masculine | Underwear and Pajamas

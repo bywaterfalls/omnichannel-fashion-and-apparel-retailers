@@ -1,0 +1,41 @@
+# ==============================================================================
+# Environment & Secrets
+# ==============================================================================
+.env
+.env.*
+!.env.example
+
+# ==============================================================================
+# Large Raw & Star Schema Data Dumps (Track sample_data/ only)
+# ==============================================================================
+star_schema/
+*.csv
+*.parquet
+*.pq
+*.xlsx
+*.duckdb
+*.db
+!sample_data/
+!sample_data/*.csv
+
+# ==============================================================================
+# Power BI Desktop Local Caches & Binary Artifacts
+# ==============================================================================
+*.pbix
+*.pbit
+.pbi/
+localSettings.json
+SecurityBindings
+**/AnalysisServicesWorkspaces/
+
+# ==============================================================================
+# Python & OS Artifacts
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,186 @@
+table fact_store_category_monthly
+	lineageTag: 85930bd4-2ed3-59e8-912c-0b5f67f68451
+
+	column fact_row_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fc67741-7438-52a2-8f57-9ac24d7b8416
+		summarizeBy: none
+		sourceColumn: fact_row_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 791204e7-06d0-5ef0-85e7-af89a6c6c921
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d02f905b-fb53-50ba-b65a-03ba1097a5ea
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 45ce3253-44f8-532d-ad32-0d9723becb95
+		summarizeBy: none
+		sourceColumn: category_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fulfillment_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d46553a-f43c-5b6c-8b9c-b678e173b4af
+		summarizeBy: none
+		sourceColumn: fulfillment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_type_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2337751f-b031-595f-b91a-2fb93459b4aa
+		summarizeBy: none
+		sourceColumn: tx_type_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tx_lines
+		dataType: int64
+		formatString: 0
+		lineageTag: 2780b472-1cf6-5f06-bf0c-6c35ea29cd7e
+		summarizeBy: sum
+		sourceColumn: tx_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_units
+		dataType: int64
+		formatString: 0
+		lineageTag: 38c07c8e-7be3-5994-8ee3-c0bb8dbdf757
+		summarizeBy: sum
+		sourceColumn: total_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_line_total_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cac9a49e-4b26-50da-9598-afc42e8af308
+		summarizeBy: sum
+		sourceColumn: net_line_total_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_cogs_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4992fc58-b51e-541a-8008-3c7f171bfc96
+		summarizeBy: sum
+		sourceColumn: total_cogs_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_margin_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ea72d181-cbef-5fe7-b0fd-735489a48781
+		summarizeBy: sum
+		sourceColumn: gross_margin_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_giveaway_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d1c5019a-b918-530d-ba0e-fe82e0c644f5
+		summarizeBy: sum
+		sourceColumn: discount_giveaway_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column below_cost_lines
+		dataType: int64
+		formatString: 0
+		lineageTag: 057cffc8-2558-5f6a-b307-b1b4589974de
+		summarizeBy: sum
+		sourceColumn: below_cost_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column below_cost_loss_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 055be523-ae3c-56e8-81ba-daeadbd2b220
+		summarizeBy: sum
+		sourceColumn: below_cost_loss_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1. Realized Top-Line Sales Revenue in USD (Sale transactions only)
+	measure 'Net Sales USD' =
+			CALCULATE(
+				SUM(fact_store_category_monthly[net_line_total_usd]),
+				dim_transaction_type[transaction_type] = "Sale"
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e2152cb2-ea89-5ffb-9a8f-16c690b1bfd1
+
+	/// 2. Margin Compression KPI: Realized Gross Margin % across Sales
+	measure 'Gross Margin Pct' =
+			DIVIDE(
+				CALCULATE(SUM(fact_store_category_monthly[gross_margin_usd]), dim_transaction_type[transaction_type] = "Sale"),
+				CALCULATE(SUM(fact_store_category_monthly[net_line_total_usd]), dim_transaction_type[transaction_type] = "Sale"),
+				0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a97dc10c-c898-549c-9eef-f2913a986f9f
+
+	/// 3. Cost of Inaction: Combined Return Cash Outflow + Below-Cost Sale Loss (USD)
+	measure 'Direct Financial Bleed USD' =
+			ABS(CALCULATE(SUM(fact_store_category_monthly[net_line_total_usd]), dim_transaction_type[transaction_type] = "Return"))
+				+ CALCULATE(SUM(fact_store_category_monthly[below_cost_loss_usd]), dim_transaction_type[transaction_type] = "Sale")
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a42b9764-7f78-5c59-ba7c-6010e72831cd
+
+	/// 4. Promotional Margin Erosion: Total Discount Markdown Giveaway (USD)
+	measure 'Discount Giveaway USD' =
+			CALCULATE(
+				SUM(fact_store_category_monthly[discount_giveaway_usd]),
+				dim_transaction_type[transaction_type] = "Sale"
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8bfa8dec-05f3-5399-9f9e-3ea04fa096dd
+
+	/// 5. Trapped Cash & Logistics Friction: Share of Transaction Lines Returned
+	measure 'Return Rate Pct' =
+			DIVIDE(
+				CALCULATE(SUM(fact_store_category_monthly[tx_lines]), dim_transaction_type[transaction_type] = "Return"),
+				SUM(fact_store_category_monthly[tx_lines]),
+				0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 920bfad6-16d4-5496-bae7-9f97f5109a51
+
+	partition fact_store_category_monthly = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_store_category_monthly.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"fact_row_key", Int64.Type}, {"date_key", Int64.Type}, {"store_key", Int64.Type}, {"category_key", Int64.Type}, {"fulfillment_key", Int64.Type}, {"tx_type_key", Int64.Type}, {"tx_lines", Int64.Type}, {"total_units", Int64.Type}, {"net_line_total_usd", type number}, {"total_cogs_usd", type number}, {"gross_margin_usd", type number}, {"discount_giveaway_usd", type number}, {"below_cost_lines", Int64.Type}, {"below_cost_loss_usd", type number}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table
